@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14213d">
 
-    <title>Payment Verification | Quiz Academy</title>
+    <title>Student Payment | LOOMII TECH</title>
 
     <style>
         * {
@@ -14,45 +15,45 @@
 
         body {
             margin: 0;
-            padding: 25px;
-            background: #f3f6fc;
+            padding: 20px;
+            background: #f4f7fc;
             font-family: Arial, sans-serif;
             color: #172033;
         }
 
         .container {
-            max-width: 850px;
-            margin: 25px auto;
+            max-width: 760px;
+            margin: 30px auto;
         }
 
         .card {
             background: white;
-            padding: 30px;
-            border: 1px solid #dce5f2;
-            border-radius: 20px;
-            margin-bottom: 22px;
-            box-shadow: 0 8px 25px rgba(0,0,0,.03);
+            padding: 28px;
+            border: 1px solid #e1e7f0;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
         }
 
         h1 {
-            font-size: 28px;
             margin-top: 0;
+            font-size: 27px;
         }
 
         h2 {
-            font-size: 21px;
+            font-size: 20px;
         }
 
         .account {
             background: #eef4ff;
             border: 1px solid #cbdcff;
-            padding: 22px;
-            border-radius: 15px;
+            padding: 20px;
+            border-radius: 12px;
         }
 
         .account p {
-            margin: 12px 0;
-            line-height: 1.6;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
         }
 
         .account strong {
@@ -60,50 +61,44 @@
         }
 
         .amount {
-            font-size: 27px;
+            font-size: 28px;
             font-weight: bold;
             color: #2453e8;
         }
 
         .copy-btn {
-            width: auto;
-            padding: 8px 13px;
-            margin: 5px;
-            font-size: 13px;
-            background: #e0e9ff;
+            padding: 8px 12px;
+            margin-left: 8px;
+            background: #dce8ff;
             color: #234cdb;
             border: none;
-            border-radius: 8px;
+            border-radius: 7px;
             cursor: pointer;
         }
 
         label {
             display: block;
             font-weight: 600;
-            margin: 22px 0 10px;
+            margin: 20px 0 9px;
         }
 
         input {
             width: 100%;
-            padding: 16px;
-            font-size: 16px;
+            padding: 14px;
+            font-size: 15px;
             border: 1px solid #d1dced;
-            border-radius: 12px;
-            outline: none;
+            border-radius: 10px;
         }
 
         input:focus {
+            outline: none;
             border-color: #315bea;
-        }
-
-        input[type="file"] {
-            background: #f8faff;
         }
 
         .help {
             font-size: 13px;
             color: #64748b;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         #preview {
@@ -111,19 +106,18 @@
             max-width: 100%;
             max-height: 300px;
             margin-top: 15px;
-            border-radius: 12px;
-            border: 1px solid #ddd;
+            border-radius: 10px;
         }
 
         .submit-btn {
             width: 100%;
-            padding: 18px;
-            margin-top: 25px;
+            padding: 16px;
+            margin-top: 24px;
             background: #315bea;
             color: white;
             border: none;
-            border-radius: 12px;
-            font-size: 18px;
+            border-radius: 10px;
+            font-size: 17px;
             font-weight: bold;
             cursor: pointer;
         }
@@ -135,35 +129,42 @@
 
         #message {
             display: none;
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 10px;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 9px;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
-        .success {
-            display: block !important;
+        #message.success {
+            display: block;
             background: #e7f9ed;
             color: #16753a;
         }
 
-        .error {
-            display: block !important;
+        #message.error {
+            display: block;
             background: #fff0f0;
             color: #c62828;
         }
 
-        @media(max-width:600px) {
+        #message.info {
+            display: block;
+            background: #eef4ff;
+            color: #234cdb;
+        }
+
+        @media(max-width: 600px) {
             body {
-                padding: 12px;
+                padding: 10px;
             }
 
             .card {
-                padding: 20px;
+                padding: 19px;
             }
 
             h1 {
-                font-size: 24px;
+                font-size: 23px;
             }
         }
     </style>
@@ -174,12 +175,10 @@
 <div class="container">
 
     <div class="card">
-
-        <h1>📘 Quiz Academy</h1>
-        <h2>CBE Payment Information</h2>
+        <h1>📘 LOOMII TECH</h1>
+        <h2>CBE Registration Payment</h2>
 
         <div class="account">
-
             <p>
                 Bank:
                 <strong>Commercial Bank of Ethiopia (CBE)</strong>
@@ -189,10 +188,9 @@
                 Account Number:
                 <strong id="accountNumber">1000640894214</strong>
 
-                <button
-                    type="button"
-                    class="copy-btn"
-                    onclick="copyAccount()">
+                <button type="button"
+                        class="copy-btn"
+                        id="copyBtn">
                     Copy
                 </button>
             </p>
@@ -204,99 +202,88 @@
 
             <hr>
 
-            <p>Required Payment</p>
-
+            <p>Registration Fee</p>
             <div class="amount">200 ETB</div>
 
             <p>
-                Transfer exactly 200 ETB to the CBE account
-                above and upload your payment receipt.
+                Transfer exactly 200 ETB to the account above.
+                Then submit your payment receipt for verification.
             </p>
-
         </div>
-
     </div>
 
     <div class="card">
-
-        <h2>Submit Payment for Verification</h2>
+        <h2>Submit Payment</h2>
 
         <form id="paymentForm">
 
             <label for="amount">Amount (ETB)</label>
-
-            <input
-                type="number"
-                id="amount"
-                value="200"
-                readonly>
+            <input type="number"
+                   id="amount"
+                   value="200"
+                   readonly>
 
             <label for="reference">
-                CBE transaction/reference number
+                CBE Transaction Reference
             </label>
+            <input type="text"
+                   id="reference"
+                   maxlength="100"
+                   placeholder="Enter transaction reference"
+                   required>
 
-            <input
-                type="text"
-                id="reference"
-                placeholder="Enter transaction reference number"
-                maxlength="100"
-                required>
+            <label for="paymentDate">Payment Date</label>
+            <input type="date"
+                   id="paymentDate"
+                   required>
 
-            <label for="paymentDate">Payment date</label>
-
-            <input
-                type="date"
-                id="paymentDate"
-                required>
-
-            <label for="receipt">Upload receipt image</label>
-
-            <input
-                type="file"
-                id="receipt"
-                accept="image/jpeg,image/png,image/webp"
-                required>
+            <label for="receipt">Payment Receipt</label>
+            <input type="file"
+                   id="receipt"
+                   accept="image/jpeg,image/png,image/webp"
+                   required>
 
             <p class="help">
-                Accepted: JPG, PNG, WEBP. Maximum size: 5 MB.
+                Accepted formats: JPG, PNG, WEBP.
+                Maximum file size: 5 MB.
             </p>
 
-            <img id="preview" alt="Payment receipt preview">
+            <img id="preview" alt="Receipt preview">
 
-            <button
-                type="submit"
-                class="submit-btn"
-                id="submitBtn">
-                Submit for verification
+            <button type="submit"
+                    class="submit-btn"
+                    id="submitBtn">
+                Submit for Verification
             </button>
 
-            <div id="message" role="status"></div>
+            <div id="message" role="status" aria-live="polite"></div>
 
         </form>
-
     </div>
 
 </div>
 
 <script>
-function copyAccount() {
-    navigator.clipboard.writeText("1000640894214")
-        .then(() => alert("CBE account number copied!"))
-        .catch(() => alert("Please copy the account number manually."));
-}
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+        const account = "1000640894214";
+
+        try {
+            await navigator.clipboard.writeText(account);
+            alert("CBE account number copied!");
+        } catch (error) {
+            alert("Please copy the account number manually: " + account);
+        }
+    });
 </script>
 
-<!-- Load Supabase library first -->
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Initialize database -->
-<script src="assets/js/config.js"></script>
+<!-- Project configuration -->
+<script src="./assets/js/config.js"></script>
 
-<!-- Common functions -->
-<script src="assets/js/common.js"></script>
-
-<!-- Payment submission -->
-<script src="assets/js/payment.js"></script>
+<!-- Payment functionality -->
+<script src="./assets/js/payment.js"></script>
 
 </body>
 </html>
