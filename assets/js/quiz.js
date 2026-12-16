@@ -60,7 +60,7 @@
 
     let answers = {};
     let idx = 0;
-    // Timer length from app_settings (20 minutes if it cannot be read)
+    // Timer length from app_settings (0 = no time limit, 20 if it cannot be read)
     const { data: setting, error: settingError } = await db
         .from("app_settings")
         .select("value")
@@ -71,7 +71,9 @@
         console.warn("Could not read practice_duration_minutes", settingError);
     }
 
-    let seconds = (Number(setting?.value) || 20) * 60;
+    const minutes = Number(setting?.value ?? 20);
+    const unlimited = minutes === 0;
+    let seconds = (minutes || 20) * 60;
     let finished = false;
     let clock;
 
@@ -232,6 +234,11 @@
     };
 
     const showTime = () => {
+        if (unlimited) {
+            $("#timer").textContent = "No time limit";
+            return;
+        }
+
         $("#timer").textContent =
             `${Math.floor(seconds / 60)}:${String(
                 seconds % 60
@@ -241,6 +248,8 @@
     // Start quiz
     render();
     showTime();
+
+    if (unlimited) return;
 
     clock = setInterval(() => {
         seconds--;
