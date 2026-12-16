@@ -1,8 +1,8 @@
 
-const SUPABASE_URL = "https://zhffxmjirswydezlrxsq.supabase.co";
+const SUPABASE_URL = "https://hckkhewskervfwfaznoe.supabase.co";
 
 // Keep your existing Supabase publishable key here.
-const SUPABASE_ANON_KEY = "sb_publishable_KWxwWAx69QFcGxBEOwTb8A_bqDUVYOy";
+const SUPABASE_ANON_KEY = "sb_publishable_WMAxQT4UPmbAKYucsIX-xQ_vvbYio1F";
 
 if (!window.supabase) {
     console.error("ERROR: Supabase library did not load.");

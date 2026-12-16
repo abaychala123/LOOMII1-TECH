@@ -5,553 +5,503 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Create Account | LOOMII TECH</title>
+    <title>Student Registration | LOOMII TECH</title>
 
-    <meta name="description" content="Register for LOOMII TECH Secondary School Quiz Academy, Grades 9–12.">
-    <meta name="theme-color" content="#14213d">
+    <meta name="description" content="Register for LOOMII TECH Grades 9-12 Online Quiz System.">
+    <meta name="theme-color" content="#101C35">
 
     <!-- PWA -->
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./assets/images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
 
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="LOOMII TECH">
-
     <!-- CSS -->
     <link rel="stylesheet" href="./assets/css/style.css">
 
     <style>
-        :root {
-            --primary: #315efb;
-            --primary-dark: #2448ce;
-            --dark: #14213d;
-            --muted: #64748b;
-            --border: #e5eaf2;
-            --bg: #f4f7fc;
-            --white: #ffffff;
-            --green: #16a36a;
-            --orange: #e99a22;
-            --red: #dc3545;
-        }
-
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
-        body.auth {
+        body {
             min-height: 100vh;
-            margin: 0;
-            padding: 25px 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, #1c3d68, transparent 40%),
+                linear-gradient(135deg, #0b1428, #101c35 55%, #172d4d);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px 7%;
             display: flex;
             align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(circle at top left, #e3ebff, transparent 40%),
-                radial-gradient(circle at bottom right, #dce9ff, transparent 40%),
-                var(--bg);
-            font-family: Inter, Arial, sans-serif;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
-        .panel {
-            width: 100%;
-            max-width: 510px;
-            padding: 35px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            box-shadow: 0 15px 45px rgba(20, 33, 61, .09);
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
         }
 
-        .brand {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: var(--dark);
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .header-link {
+            color: #ffffff;
             text-decoration: none;
-            font-size: 23px;
-            font-weight: 800;
+            border: 1px solid #38bdf8;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
         }
 
-        .eyebrow {
-            display: inline-block;
+        .header-link:hover {
+            background: #38bdf8;
+            color: #071426;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px 50px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .register-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .register-heading .icon {
+            font-size: 45px;
             margin-bottom: 10px;
-            color: var(--primary);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
         }
 
-        h1 {
-            margin: 0 0 10px;
-            color: var(--dark);
-            font-size: 30px;
+        .register-heading h1 {
+            font-size: 27px;
+            margin-bottom: 9px;
         }
 
-        .intro {
-            color: var(--muted);
+        .register-heading p {
+            color: #bdcce0;
+            line-height: 1.6;
             font-size: 14px;
-            line-height: 1.7;
-            margin-bottom: 23px;
         }
 
         .fee-box {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.4);
             padding: 16px;
-            margin-bottom: 24px;
-            background: #edf3ff;
-            border: 1px solid #d5e1ff;
             border-radius: 12px;
+            margin-bottom: 23px;
+            text-align: center;
         }
 
         .fee-box strong {
             display: block;
-            color: var(--primary);
-            font-size: 21px;
-            margin-bottom: 5px;
+            font-size: 27px;
+            color: #38bdf8;
+            margin: 7px 0;
         }
 
         .fee-box p {
-            color: var(--muted);
+            color: #d6e7f8;
             font-size: 13px;
-            line-height: 1.6;
-            margin: 0;
+            line-height: 1.5;
         }
 
-        .stack {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        .form-group {
+            margin-bottom: 17px;
         }
 
-        .stack label {
+        .form-group label {
             display: block;
-            color: var(--dark);
+            margin-bottom: 8px;
             font-size: 14px;
-            font-weight: 650;
+            font-weight: 600;
         }
 
-        .stack input,
-        .stack select {
-            display: block;
+        .form-group input,
+        .form-group select {
             width: 100%;
-            height: 48px;
-            margin-top: 8px;
-            padding: 0 13px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
+            padding: 13px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 9px;
             outline: none;
-            background: #fbfcff;
-            color: var(--dark);
-            font-size: 14px;
-            transition: .2s;
+            background: #f8fafc;
+            color: #172033;
+            font-size: 15px;
         }
 
-        .stack input:focus,
-        .stack select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(49, 94, 251, .12);
-            background: white;
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
         }
 
-        .password-wrap {
-            position: relative;
-        }
-
-        .password-wrap input {
-            padding-right: 65px;
-        }
-
-        .toggle-password {
-            position: absolute;
-            top: 50%;
-            right: 12px;
-            transform: translateY(-35%);
-            border: none;
-            background: transparent;
-            color: var(--primary);
+        .form-group small {
+            display: block;
+            color: #bdcce0;
+            margin-top: 6px;
             font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
         }
 
-        .payment-box {
-            margin-top: 23px;
-            padding: 17px;
-            background: #f8faff;
-            border: 1px solid var(--border);
-            border-radius: 12px;
+        .payment-info {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 16px;
+            border-radius: 10px;
+            margin: 20px 0;
         }
 
-        .payment-box h3 {
-            margin: 0 0 12px;
+        .payment-info h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
             font-size: 16px;
         }
 
-        .payment-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border);
+        .payment-info p {
             font-size: 13px;
-        }
-
-        .payment-row:last-child {
-            border-bottom: none;
-        }
-
-        .payment-row span {
-            color: var(--muted);
-        }
-
-        .payment-row strong {
-            color: var(--dark);
-            text-align: right;
+            color: #d8e3f1;
+            margin: 8px 0;
+            line-height: 1.5;
             overflow-wrap: anywhere;
         }
 
-        .payment-warning {
-            margin-top: 12px;
-            color: var(--orange);
-            font-size: 12px;
-            line-height: 1.6;
+        .payment-info strong {
+            color: #ffffff;
         }
 
-        .btn {
+        .terms {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin: 18px 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #d5dfed;
+        }
+
+        .terms input {
+            margin-top: 3px;
+            accent-color: #38bdf8;
+        }
+
+        .terms a {
+            color: #38bdf8;
+        }
+
+        .register-button {
             width: 100%;
-            min-height: 49px;
-            margin-top: 22px;
             border: none;
-            border-radius: 10px;
-            background: var(--primary);
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
             color: white;
-            font-size: 15px;
-            font-weight: 750;
+            padding: 15px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
-            transition: .2s;
+            transition: 0.3s;
         }
 
-        .btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
         }
 
-        .btn:disabled {
-            opacity: .6;
+        .register-button:disabled {
+            opacity: 0.6;
             cursor: not-allowed;
             transform: none;
         }
 
-        .notice {
+        #message {
             display: none;
-            margin-top: 17px;
+            margin: 15px 0;
             padding: 13px;
-            border-radius: 9px;
-            font-size: 13px;
-            line-height: 1.6;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
             overflow-wrap: anywhere;
         }
 
-        .notice:not(:empty) {
+        #message.error,
+        #message.success {
             display: block;
         }
 
-        .notice.error {
-            background: #fff0f0;
-            color: var(--red);
-            border: 1px solid #ffd6d6;
+        #message.error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #fecaca;
         }
 
-        .notice.success {
-            background: #eafaf2;
-            color: var(--green);
-            border: 1px solid #c9f0dc;
-        }
-
-        .notice.info {
-            background: #edf3ff;
-            color: var(--primary);
-            border: 1px solid #d5e1ff;
+        #message.success {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid #22c55e;
+            color: #bbf7d0;
         }
 
         .login-link {
-            margin-top: 24px;
-            color: var(--muted);
             text-align: center;
+            margin-top: 22px;
+            color: #bdcce0;
             font-size: 14px;
         }
 
         .login-link a {
-            color: var(--primary);
+            color: #38bdf8;
             text-decoration: none;
-            font-weight: 700;
+            font-weight: bold;
         }
 
-        .login-link a:hover {
-            text-decoration: underline;
-        }
-
-        .back-home {
-            display: block;
-            margin-top: 20px;
-            color: var(--muted);
+        footer {
             text-align: center;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        .security-note {
-            margin-top: 20px;
-            padding: 12px;
-            background: #f8faff;
-            border-radius: 10px;
-            color: var(--muted);
-            text-align: center;
+            padding: 20px;
+            color: #9fb1c9;
             font-size: 12px;
-            line-height: 1.6;
         }
 
-        @media(max-width: 480px) {
-            .panel {
-                padding: 25px 19px;
-                border-radius: 16px;
+        @media (max-width: 500px) {
+            header {
+                padding: 17px 5%;
             }
 
-            h1 {
-                font-size: 26px;
+            .register-container {
+                padding: 23px 18px;
             }
 
-            .brand {
-                font-size: 21px;
+            .register-heading h1 {
+                font-size: 23px;
             }
         }
     </style>
 </head>
 
-<body class="auth">
+<body>
 
-<main class="panel">
+    <header>
+        <div class="logo">LOOMII <span>TECH</span></div>
 
-    <a class="brand" href="./index.html">
-        📘 LOOMII TECH
-    </a>
+        <a href="./login.html" class="header-link">
+            Student Login
+        </a>
+    </header>
 
-    <span class="eyebrow">GRADES 9–12 QUIZ ACADEMY</span>
+    <main>
+        <section class="register-container">
 
-    <h1>Create student account</h1>
+            <div class="register-heading">
+                <div class="icon">🎓</div>
 
-    <p class="intro">
-        Join LOOMII TECH to practise examination questions,
-        study different subjects and improve your academic performance.
-    </p>
+                <h1>Create Student Account</h1>
 
-    <!-- REGISTRATION FEE -->
+                <p>
+                    Register to access the Grades 9–12
+                    Online Quiz and Learning System.
+                </p>
+            </div>
 
-    <div class="fee-box">
-        <strong>200 ETB</strong>
-        <p>
-            One-time student registration fee.
-            Your account requires admin payment verification
-            before quiz access is enabled.
-        </p>
-    </div>
+            <div class="fee-box">
+                <p>Student Registration Fee</p>
+                <strong>200 ETB</strong>
+                <p>
+                    Your account will remain pending until
+                    the payment is reviewed and approved.
+                </p>
+            </div>
 
-    <!-- REGISTRATION FORM -->
+            <!-- Registration Form -->
+            <form id="registerForm">
 
-    <form id="registerForm" class="stack">
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
 
-        <label for="full_name">
-            Full name
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        minlength="2"
+                        maxlength="120"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
 
-            <input
-                id="full_name"
-                name="full_name"
-                type="text"
-                placeholder="Enter your full name"
-                maxlength="120"
-                autocomplete="name"
-                required>
-        </label>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
 
-        <label for="email">
-            Email address
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
 
-            <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                required>
-        </label>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
 
-        <label for="phone">
-            Phone number
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="09XXXXXXXX"
+                        autocomplete="tel"
+                        required
+                    >
 
-            <input
-                id="phone"
-                name="phone"
-                type="tel"
-                placeholder="Enter your phone number"
-                autocomplete="tel"
-                maxlength="20"
-                required>
-        </label>
+                    <small>Enter your active phone number.</small>
+                </div>
 
-        <label for="grade">
-            Select your grade
+                <div class="form-group">
+                    <label for="grade">Select Your Grade</label>
 
-            <select id="grade" name="grade" required>
-                <option value="">Choose your grade</option>
-                <option value="9">Grade 9</option>
-                <option value="10">Grade 10</option>
-                <option value="11">Grade 11</option>
-                <option value="12">Grade 12</option>
-            </select>
-        </label>
+                    <select id="grade" name="grade" required>
+                        <option value="">-- Select Grade --</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                        <option value="12">Grade 12</option>
+                    </select>
+                </div>
 
-        <label for="password">
-            Create password
+                <div class="form-group">
+                    <label for="password">Create Password</label>
 
-            <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
 
-                <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    placeholder="Minimum 8 characters"
-                    minlength="8"
-                    autocomplete="new-password"
-                    required>
+                    <small>Password must contain at least 8 characters.</small>
+                </div>
+
+                <!-- Payment Information -->
+                <div class="payment-info">
+
+                    <h3>💳 CBE Payment Information</h3>
+
+                    <p>
+                        <strong>Bank:</strong>
+                        Commercial Bank of Ethiopia (CBE)
+                    </p>
+
+                    <p>
+                        <strong>Account Number:</strong>
+                        1000640894214
+                    </p>
+
+                    <p>
+                        <strong>Payment Phone:</strong>
+                        0949324128
+                    </p>
+
+                    <p>
+                        <strong>Amount:</strong>
+                        200 ETB
+                    </p>
+
+                    <p>
+                        After creating your account, follow the
+                        payment instructions provided by the school.
+                    </p>
+
+                </div>
+
+                <label class="terms">
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                    >
+
+                    <span>
+                        I confirm that the information I entered
+                        is correct and I agree to the registration
+                        requirements.
+                    </span>
+                </label>
+
+                <div id="message" role="alert" aria-live="polite"></div>
 
                 <button
-                    type="button"
-                    class="toggle-password"
-                    id="togglePassword">
-                    Show
+                    type="submit"
+                    class="register-button"
+                >
+                    Create Account
                 </button>
 
+            </form>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="./login.html">Sign in here</a>
             </div>
-        </label>
 
-        <button
-            class="btn"
-            type="submit"
-            id="registerButton">
-            Create student account
-        </button>
+        </section>
+    </main>
 
-    </form>
+    <footer>
+        © 2026 LOOMII TECH | Grades 9–12 Online Quiz System
+    </footer>
 
-    <!-- MESSAGE -->
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <div
-        id="message"
-        class="notice"
-        role="status"
-        aria-live="polite">
-    </div>
+    <!-- Supabase Configuration -->
+    <script src="./assets/js/config.js"></script>
 
-    <!-- PAYMENT INSTRUCTIONS -->
+    <!-- Common JavaScript -->
+    <script src="./assets/js/common.js"></script>
 
-    <div class="payment-box">
+    <!-- Registration JavaScript -->
+    <script src="./assets/js/register.js"></script>
 
-        <h3>💳 CBE Payment Instructions</h3>
-
-        <div class="payment-row">
-            <span>Bank</span>
-            <strong>Commercial Bank of Ethiopia</strong>
-        </div>
-
-        <div class="payment-row">
-            <span>Account number</span>
-            <strong>1000640894214</strong>
-        </div>
-
-        <div class="payment-row">
-            <span>Phone</span>
-            <strong>0949324128</strong>
-        </div>
-
-        <div class="payment-row">
-            <span>Registration fee</span>
-            <strong>200 ETB</strong>
-        </div>
-
-        <p class="payment-warning">
-            Make your payment using the account details above.
-            Follow the payment submission instructions after registration.
-            Your account will remain pending until an administrator
-            verifies your payment.
-        </p>
-
-    </div>
-
-    <p class="login-link">
-        Already registered?
-        <a href="./login.html">Sign in</a>
-    </p>
-
-    <a href="./index.html" class="back-home">
-        ← Back to homepage
-    </a>
-
-    <div class="security-note">
-        🔒 Your account is protected by Supabase authentication.
-        Never share your password with anyone.
-    </div>
-
-</main>
-
-<!-- SUPABASE -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script src="./assets/js/config.js"></script>
-<script src="./assets/js/common.js"></script>
-<script src="./assets/js/register.js"></script>
-
-<!-- PASSWORD VISIBILITY -->
-
-<script>
-    const passwordInput = document.getElementById("password");
-    const togglePassword = document.getElementById("togglePassword");
-
-    togglePassword.addEventListener("click", function () {
-
-        const showPassword = passwordInput.type === "password";
-
-        passwordInput.type = showPassword ? "text" : "password";
-
-        togglePassword.textContent = showPassword ? "Hide" : "Show";
-    });
-</script>
-
-<!-- PWA SERVICE WORKER -->
-
-<script>
-    if ("serviceWorker" in navigator) {
-
-        window.addEventListener("load", function () {
-
-            navigator.serviceWorker.register("./sw.js")
-                .then(function (registration) {
-                    console.log(
-                        "LOOMII TECH PWA registered:",
-                        registration.scope
-                    );
-                })
-                .catch(function (error) {
-                    console.error(
-                        "PWA registration failed:",
-                        error
-                    );
+    <!-- PWA Service Worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register(
+                    "/online-quiz/sw.js",
+                    { scope: "/online-quiz/" }
+                ).catch(error => {
+                    console.error("Service worker error:", error);
                 });
-
-        });
-    }
-</script>
+            });
+        }
+    </script>
 
 </body>
 </html>

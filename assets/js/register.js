@@ -2,14 +2,22 @@
 /* =====================================================
    LOOMII TECH - Student Registration
    Supabase Authentication
+   Default role: student
    Default account status: pending_payment
+
+   IMPORTANT:
+   The Supabase database trigger creates the profile.
+   Do not insert another profile from this JavaScript.
    ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
     const registerForm = document.querySelector("#registerForm");
     const messageBox = document.querySelector("#message");
 
-    if (!registerForm) return;
+    if (!registerForm) {
+        console.error("Registration form #registerForm was not found.");
+        return;
+    }
 
     const submitButton = registerForm.querySelector(
         'button[type="submit"]'
@@ -42,27 +50,37 @@ document.addEventListener("DOMContentLoaded", () => {
             : originalButtonText;
     }
 
+    function getSupabaseClient() {
+        if (typeof db !== "undefined" && db) {
+            return db;
+        }
+
+        if (window.db) {
+            return window.db;
+        }
+
+        return null;
+    }
+
     registerForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         if (submitButton && submitButton.disabled) return;
 
+        const supabaseClient = getSupabaseClient();
+
+        if (!supabaseClient || !supabaseClient.auth) {
+            showMessage(
+                "Supabase connection is not ready. Check config.js and refresh the page.",
+                "error"
+            );
+            return;
+        }
+
         try {
-            // Check Supabase connection
-            const supabaseClient =
-                typeof db !== "undefined" ? db : window.db;
-
-            if (!supabaseClient || !supabaseClient.auth) {
-                showMessage(
-                    "Database connection is not ready. Please refresh the page.",
-                    "error"
-                );
-                return;
-            }
-
             const formData = new FormData(registerForm);
 
-            const full_name = String(
+            const fullName = String(
                 formData.get("full_name") || ""
             ).trim();
 
@@ -81,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const grade = Number(formData.get("grade"));
 
             // Validate required fields
-            if (!full_name || !email || !phone || !password || !grade) {
+            if (!fullName || !email || !phone || !password || !grade) {
                 showMessage(
                     "Please complete all required fields.",
                     "error"
@@ -89,9 +107,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            if (full_name.length < 2 || full_name.length > 120) {
+            if (fullName.length < 2 || fullName.length > 120) {
                 showMessage(
                     "Full name must contain between 2 and 120 characters.",
+                    "error"
+                );
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showMessage(
+                    "Please enter a valid email address.",
                     "error"
                 );
                 return;
@@ -107,15 +133,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (![9, 10, 11, 12].includes(grade)) {
                 showMessage(
-                    "Please select a valid grade.",
+                    "Please select Grade 9, 10, 11, or 12.",
                     "error"
                 );
                 return;
             }
 
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (phone.length < 9 || phone.length > 20) {
                 showMessage(
-                    "Please enter a valid email address.",
+                    "Please enter a valid phone number.",
                     "error"
                 );
                 return;
@@ -123,24 +149,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
             setLoading(true);
 
-            // Create student account.
-            // The database trigger should create the profiles row.
-            // The trigger must assign role = student and
-            // account_status = pending_payment.
-            const { data, error } = await supabaseClient.auth.signUp({
-                email,
-                password,
-                options: {
-                    data: {
-                        full_name,
-                        phone,
-                        grade
+            // Create the Supabase Auth user.
+            // A database trigger should create the profiles row.
+            const { data, error } =
+                await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: {
+                            full_name: fullName,
+                            phone: phone,
+                            grade: grade
+                        }
                     }
-                }
-            });
+                });
 
             if (error) {
-                console.error("Registration error:", error);
+                console.error("Supabase registration error:", error);
+
+                const errorMessage = String(error.message || "")
+                    .toLowerCase();
+
+                if (
+                    errorMessage.includes("already registered") ||
+                    errorMessage.includes("already exists") ||
+                    errorMessage.includes("user already")
+                ) {
+                    showMessage(
+                        "This email may already have an account. Try signing in or use the password reset option. If you believe this is a new email, check Supabase Authentication > Users.",
+                        "error"
+                    );
+                    return;
+                }
+
+                if (
+                    errorMessage.includes("database error") ||
+                    errorMessage.includes("saving new user")
+                ) {
+                    showMessage(
+                        "Supabase could not create your profile. Please check the database trigger and profiles table. Contact the administrator.",
+                        "error"
+                    );
+                    return;
+                }
 
                 showMessage(
                     error.message || "Unable to create your account.",
@@ -151,28 +202,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!data || !data.user) {
                 showMessage(
-                    "Registration could not be completed. Please try again.",
+                    "Registration did not return a user. Please try again.",
                     "error"
                 );
                 return;
             }
 
-            console.log("Registration successful:", {
+            console.log("Registration response:", {
                 userId: data.user.id,
                 email: data.user.email,
-                emailConfirmationRequired: !data.session
+                sessionCreated: Boolean(data.session)
             });
 
             registerForm.reset();
 
             if (data.session) {
                 showMessage(
-                    "Your account was created successfully! Your account is pending payment. Sign in and follow the instructions to submit your 200 ETB CBE payment.",
+                    "Account created successfully! Your account is pending payment. Sign in and follow the instructions to submit your 200 ETB CBE payment.",
                     "success"
                 );
             } else {
                 showMessage(
-                    "Your account was created! Please check your email and confirm your email address. Then sign in to continue with your 200 ETB payment.",
+                    "Registration submitted. Check your email and confirm your email address. Then sign in to continue with your 200 ETB payment.",
                     "success"
                 );
             }
