@@ -10,12 +10,10 @@
     <meta name="description" content="Sign in to LOOMII TECH Secondary School Quiz Academy.">
     <meta name="theme-color" content="#14213d">
 
-    <!-- PWA -->
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./assets/images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
 
-    <!-- CSS -->
     <link rel="stylesheet" href="./assets/css/style.css">
 
     <style>
@@ -280,9 +278,9 @@
         .security-note {
             margin-top: 25px;
             padding: 12px;
-            background: #f8faff;
+            background: #eafaf2;
             border-radius: 10px;
-            color: var(--muted);
+            color: #16834f;
             text-align: center;
             font-size: 12px;
             line-height: 1.6;
@@ -327,8 +325,6 @@
             your examination performance.
         </p>
     </div>
-
-    <!-- LOGIN FORM -->
 
     <form id="loginForm" class="stack">
 
@@ -386,8 +382,6 @@
 
     </form>
 
-    <!-- LOGIN MESSAGE -->
-
     <div
         id="message"
         class="notice"
@@ -399,7 +393,7 @@
 
     <p class="register-link">
         New student?
-        <a href="./register.html">Create an account</a>
+        <a href="./register.html">Create a free account</a>
     </p>
 
     <a href="./index.html" class="back-home">
@@ -408,20 +402,16 @@
 
     <div class="security-note">
         🔒 Your account is protected by Supabase authentication.
-        Student quiz access requires admin payment approval.
+        Student registration and quiz access are free.
     </div>
 
 </main>
-
-<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script src="./assets/js/config.js"></script>
 <script src="./assets/js/common.js"></script>
 <script src="./assets/js/login.js"></script>
-
-<!-- PASSWORD VISIBILITY -->
 
 <script>
     const passwordInput = document.getElementById("password");
@@ -434,8 +424,6 @@
         togglePassword.textContent = isPassword ? "Hide" : "Show";
     });
 </script>
-
-<!-- PWA SERVICE WORKER -->
 
 <script>
     if ("serviceWorker" in navigator) {

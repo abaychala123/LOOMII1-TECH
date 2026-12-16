@@ -1,16 +1,17 @@
 
 /* =====================================================
-   LOOMII TECH - Student Registration
+   LOOMII TECH - FREE Student Registration
    Supabase Authentication
    Default role: student
-   Default account status: pending_payment
+   Default account status: approved
 
-   IMPORTANT:
-   The Supabase database trigger creates the profile.
-   Do not insert another profile from this JavaScript.
+   Supabase database trigger creates the profile.
+   Do not insert another profile from JavaScript.
+   No payment required.
    ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+
     const registerForm = document.querySelector("#registerForm");
     const messageBox = document.querySelector("#message");
 
@@ -98,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const grade = Number(formData.get("grade"));
 
-            // Validate required fields
+            // Validate fields
             if (!fullName || !email || !phone || !password || !grade) {
                 showMessage(
                     "Please complete all required fields.",
@@ -149,17 +150,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             setLoading(true);
 
-            // Create the Supabase Auth user.
-            // A database trigger should create the profiles row.
+            // Create Supabase Auth user.
+            // Database trigger creates the student profile.
             const { data, error } =
                 await supabaseClient.auth.signUp({
-                    email: email,
-                    password: password,
+                    email,
+                    password,
                     options: {
                         data: {
                             full_name: fullName,
-                            phone: phone,
-                            grade: grade
+                            phone,
+                            grade
                         }
                     }
                 });
@@ -176,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     errorMessage.includes("user already")
                 ) {
                     showMessage(
-                        "This email may already have an account. Try signing in or use the password reset option. If you believe this is a new email, check Supabase Authentication > Users.",
+                        "This email already has an account. Please sign in or use another email.",
                         "error"
                     );
                     return;
@@ -187,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     errorMessage.includes("saving new user")
                 ) {
                     showMessage(
-                        "Supabase could not create your profile. Please check the database trigger and profiles table. Contact the administrator.",
+                        "Profile creation failed. Please check your Supabase database trigger and profiles table.",
                         "error"
                     );
                     return;
@@ -208,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            console.log("Registration response:", {
+            console.log("Free registration successful:", {
                 userId: data.user.id,
                 email: data.user.email,
                 sessionCreated: Boolean(data.session)
@@ -218,12 +219,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (data.session) {
                 showMessage(
-                    "Account created successfully! Your account is pending payment. Sign in and follow the instructions to submit your 200 ETB CBE payment.",
+                    "Congratulations! Your free student account has been created. You can now sign in and start learning.",
                     "success"
                 );
             } else {
                 showMessage(
-                    "Registration submitted. Check your email and confirm your email address. Then sign in to continue with your 200 ETB payment.",
+                    "Your free registration was successful! Please check your email, confirm your email address, and then sign in.",
                     "success"
                 );
             }
@@ -240,4 +241,5 @@ document.addEventListener("DOMContentLoaded", () => {
             setLoading(false);
         }
     });
+
 });

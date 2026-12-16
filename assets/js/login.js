@@ -1,7 +1,8 @@
 
 /* =====================================================
    login.js
-   Student and Admin Login
+   FREE Student and Admin Login
+   LOOMII TECH · GRADES 9–12
    ===================================================== */
 
 const loginForm = document.querySelector("#loginForm");
@@ -20,7 +21,9 @@ if (loginForm) {
 
             // Check Supabase connection
             if (!window.db) {
-                throw new Error("Database connection is not ready. Refresh the page.");
+                throw new Error(
+                    "Database connection is not ready. Refresh the page."
+                );
             }
 
             // Get form values
@@ -33,7 +36,11 @@ if (loginForm) {
             const password = String(f.get("password") || "");
 
             if (!email || !password) {
-                notice(msg, "Enter your email and password.", "error");
+                notice(
+                    msg,
+                    "Enter your email and password.",
+                    "error"
+                );
                 return;
             }
 
@@ -43,27 +50,32 @@ if (loginForm) {
                 button.textContent = "Signing in...";
             }
 
-            // Sign in
+            // Sign in with Supabase
             const { data, error } = await db.auth.signInWithPassword({
-                email: email,
-                password: password
+                email,
+                password
             });
 
             if (error) {
                 console.error("Login error:", error);
+
                 notice(msg, error.message, "error");
                 return;
             }
 
             if (!data.user) {
-                notice(msg, "Unable to find your account.", "error");
+                notice(
+                    msg,
+                    "Unable to find your account.",
+                    "error"
+                );
                 return;
             }
 
-            // Get user profile
+            // Load user profile
             const { data: profile, error: profileError } = await db
                 .from("profiles")
-                .select("role, account_status")
+                .select("*")
                 .eq("id", data.user.id)
                 .single();
 
@@ -79,24 +91,54 @@ if (loginForm) {
                 return;
             }
 
-            // Redirect according to role and status
+            // ADMIN LOGIN
             if (profile.role === "admin") {
 
-                location.href = "admin.html";
+                if (profile.account_status !== "approved") {
+                    await db.auth.signOut();
 
-            } else if (profile.role === "student") {
-
-                if (profile.account_status === "approved") {
-                    location.href = "student.html";
-                } else {
-                    location.href = "payment.html";
+                    notice(
+                        msg,
+                        "Your admin account is not approved.",
+                        "error"
+                    );
+                    return;
                 }
 
-            } else {
-
-                notice(msg, "Your account role is not recognized.", "error");
-
+                location.href = "./admin.html";
+                return;
             }
+
+            // STUDENT LOGIN
+            if (profile.role === "student") {
+
+                // Block suspended accounts
+                if (profile.account_status === "suspended") {
+
+                    await db.auth.signOut();
+
+                    notice(
+                        msg,
+                        "Your account has been suspended. Contact the administrator.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                // Free student access
+                location.href = "./student.html";
+                return;
+            }
+
+            // Unknown role
+            await db.auth.signOut();
+
+            notice(
+                msg,
+                "Your account role is not recognized.",
+                "error"
+            );
 
         } catch (error) {
 

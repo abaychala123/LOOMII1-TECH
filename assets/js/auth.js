@@ -1,5 +1,14 @@
 
+/* =====================================================
+   LOOMII TECH - Authentication and Role Management
+   FREE student access
+   Roles: admin, student
+   No payment verification required
+   ===================================================== */
+
 async function requireRole(allowedRoles = []) {
+
+    // Check authenticated user
     const { data: authData, error: authError } =
         await db.auth.getUser();
 
@@ -8,6 +17,7 @@ async function requireRole(allowedRoles = []) {
         return null;
     }
 
+    // Load user profile
     const { data: profile, error } = await db
         .from("profiles")
         .select("*")
@@ -15,28 +25,47 @@ async function requireRole(allowedRoles = []) {
         .single();
 
     if (error || !profile) {
-        alert("Profile not found.");
+        console.error("Profile loading error:", error);
+
+        alert("Profile not found. Please contact the administrator.");
+
         await db.auth.signOut();
+
         window.location.href = "login.html";
         return null;
     }
 
+    // Check user role
     if (!allowedRoles.includes(profile.role)) {
-        alert("You do not have admin permission.");
+        alert("You do not have permission to access this page.");
+
         window.location.href = "index.html";
         return null;
     }
 
-    if (profile.role === "student" &&
-        profile.account_status !== "approved") {
-        window.location.href = "registration-payment.html";
+    // Admin account security
+    if (
+        profile.role === "admin" &&
+        profile.account_status !== "approved"
+    ) {
+        alert("Admin account is not approved.");
+
+        await db.auth.signOut();
+
+        window.location.href = "login.html";
         return null;
     }
 
-    if (profile.role === "admin" &&
-        profile.account_status !== "approved") {
-        alert("Admin account is not approved.");
+    // Students no longer need payment approval.
+    // Suspended accounts remain blocked.
+    if (
+        profile.role === "student" &&
+        profile.account_status === "suspended"
+    ) {
+        alert("Your student account is suspended. Contact the administrator.");
+
         await db.auth.signOut();
+
         window.location.href = "login.html";
         return null;
     }
@@ -44,7 +73,10 @@ async function requireRole(allowedRoles = []) {
     return profile;
 }
 
+
+// Logout
 async function logout() {
+
     const { error } = await db.auth.signOut();
 
     if (error) {
@@ -55,10 +87,14 @@ async function logout() {
     window.location.href = "login.html";
 }
 
+
+// Profile widget
 async function setupProfileWidget(profile) {
+
     const widget = document.getElementById("profileWidget");
 
     if (!widget) return;
 
-    widget.textContent = profile.full_name || profile.email;
+    widget.textContent =
+        profile.full_name || profile.email || "User";
 }

@@ -1,1 +1,94 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student dashboard</title><link rel="stylesheet" href="assets/css/style.css"></head><body><header class="top"><a class="brand" href="index.html">📘 Quiz Academy</a><div class="top-account"><div id="profileWidget"></div><button class="btn ghost small" onclick="logout()">Log out</button></div></header><main class="wrap"><div class="heading"><div><span class="eyebrow">STUDENT AREA</span><h1>Your learning dashboard</h1><p id="status" class="muted"></p></div><a class="btn" href="payment.html">Payment details</a></div><section id="subjectGrid" class="subject-grid"></section><h2>Recent quiz attempts</h2><div id="attempts" class="card">Loading…</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/config.js"></script><script src="assets/js/common.js"></script><script src="assets/js/student.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | LOOMII TECH</title>
+
+    <meta name="description" content="LOOMII TECH student learning dashboard.">
+    <meta name="theme-color" content="#14213d">
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+</head>
+
+<body>
+
+    <header class="top">
+        <a class="brand" href="./index.html">
+            📘 LOOMII TECH
+        </a>
+
+        <div class="top-account">
+            <div id="profileWidget"></div>
+
+            <button
+                class="btn ghost small"
+                onclick="logout()"
+                type="button"
+            >
+                Log out
+            </button>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <div class="heading">
+            <div>
+                <span class="eyebrow">STUDENT AREA</span>
+
+                <h1>Your learning dashboard</h1>
+
+                <p id="status" class="muted">
+                    Welcome! Your free learning account is ready.
+                </p>
+            </div>
+        </div>
+
+        <section class="card" style="margin-bottom:25px;">
+            <h2>🎓 Welcome to LOOMII TECH</h2>
+
+            <p>
+                Your student account is free. Choose your grade
+                and subject to practise questions and improve
+                your knowledge.
+            </p>
+        </section>
+
+        <h2>📚 Your Subjects</h2>
+
+        <section
+            id="subjectGrid"
+            class="subject-grid"
+        >
+            Loading subjects...
+        </section>
+
+        <h2 style="margin-top:35px;">
+            Recent quiz attempts
+        </h2>
+
+        <div id="attempts" class="card">
+            Loading recent attempts...
+        </div>
+
+    </main>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Configuration -->
+    <script src="./assets/js/config.js"></script>
+
+    <!-- Common functions -->
+    <script src="./assets/js/common.js"></script>
+
+    <!-- Student dashboard -->
+    <script src="./assets/js/student.js"></script>
+
+</body>
+</html>

@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Registration | LOOMII TECH</title>
+    <title>Free Student Registration | LOOMII TECH</title>
 
-    <meta name="description" content="Register for LOOMII TECH Grades 9-12 Online Quiz System.">
+    <meta name="description" content="Create your free LOOMII TECH Grades 9-12 student account.">
     <meta name="theme-color" content="#101C35">
 
     <!-- PWA -->
@@ -110,23 +110,23 @@
             font-size: 14px;
         }
 
-        .fee-box {
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.4);
+        .free-box {
+            background: rgba(34, 197, 94, 0.10);
+            border: 1px solid rgba(34, 197, 94, 0.4);
             padding: 16px;
             border-radius: 12px;
             margin-bottom: 23px;
             text-align: center;
         }
 
-        .fee-box strong {
+        .free-box strong {
             display: block;
             font-size: 27px;
-            color: #38bdf8;
+            color: #4ade80;
             margin: 7px 0;
         }
 
-        .fee-box p {
+        .free-box p {
             color: #d6e7f8;
             font-size: 13px;
             line-height: 1.5;
@@ -168,32 +168,6 @@
             font-size: 12px;
         }
 
-        .payment-info {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 16px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-
-        .payment-info h3 {
-            color: #38bdf8;
-            margin-bottom: 12px;
-            font-size: 16px;
-        }
-
-        .payment-info p {
-            font-size: 13px;
-            color: #d8e3f1;
-            margin: 8px 0;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        .payment-info strong {
-            color: #ffffff;
-        }
-
         .terms {
             display: flex;
             gap: 9px;
@@ -207,10 +181,6 @@
         .terms input {
             margin-top: 3px;
             accent-color: #38bdf8;
-        }
-
-        .terms a {
-            color: #38bdf8;
         }
 
         .register-button {
@@ -319,21 +289,20 @@
                 <h1>Create Student Account</h1>
 
                 <p>
-                    Register to access the Grades 9–12
+                    Register for free and access the Grades 9–12
                     Online Quiz and Learning System.
                 </p>
             </div>
 
-            <div class="fee-box">
-                <p>Student Registration Fee</p>
-                <strong>200 ETB</strong>
+            <div class="free-box">
+                <p>Student Registration</p>
+                <strong>100% FREE</strong>
                 <p>
-                    Your account will remain pending until
-                    the payment is reviewed and approved.
+                    No registration fee. No CBE payment.
+                    No payment verification required.
                 </p>
             </div>
 
-            <!-- Registration Form -->
             <form id="registerForm">
 
                 <div class="form-group">
@@ -407,38 +376,6 @@
                     <small>Password must contain at least 8 characters.</small>
                 </div>
 
-                <!-- Payment Information -->
-                <div class="payment-info">
-
-                    <h3>💳 CBE Payment Information</h3>
-
-                    <p>
-                        <strong>Bank:</strong>
-                        Commercial Bank of Ethiopia (CBE)
-                    </p>
-
-                    <p>
-                        <strong>Account Number:</strong>
-                        1000640894214
-                    </p>
-
-                    <p>
-                        <strong>Payment Phone:</strong>
-                        0949324128
-                    </p>
-
-                    <p>
-                        <strong>Amount:</strong>
-                        200 ETB
-                    </p>
-
-                    <p>
-                        After creating your account, follow the
-                        payment instructions provided by the school.
-                    </p>
-
-                </div>
-
                 <label class="terms">
                     <input
                         type="checkbox"
@@ -449,8 +386,8 @@
 
                     <span>
                         I confirm that the information I entered
-                        is correct and I agree to the registration
-                        requirements.
+                        is correct and I agree to the platform's
+                        registration requirements.
                     </span>
                 </label>
 
@@ -460,7 +397,7 @@
                     type="submit"
                     class="register-button"
                 >
-                    Create Account
+                    Create Free Account
                 </button>
 
             </form>
@@ -474,7 +411,7 @@
     </main>
 
     <footer>
-        © 2026 LOOMII TECH | Grades 9–12 Online Quiz System
+        © 2026 LOOMII TECH | Free Grades 9–12 Online Quiz System
     </footer>
 
     <!-- Supabase Library -->
@@ -493,12 +430,10 @@
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register(
-                    "/online-quiz/sw.js",
-                    { scope: "/online-quiz/" }
-                ).catch(error => {
-                    console.error("Service worker error:", error);
-                });
+                navigator.serviceWorker.register("./sw.js")
+                    .catch(error => {
+                        console.error("Service worker error:", error);
+                    });
             });
         }
     </script>

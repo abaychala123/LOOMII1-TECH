@@ -1,1 +1,78 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practice quiz</title><link rel="stylesheet" href="assets/css/style.css"></head><body><header class="top"><a class="brand" href="student.html">← Dashboard</a><button class="btn ghost small" onclick="logout()">Log out</button></header><main class="wrap narrow"><div class="heading"><div><span class="eyebrow" id="quizMeta">PRACTICE</span><h1 id="quizTitle">Loading quiz…</h1></div><div class="timer" id="timer">--:--</div></div><div id="quizArea" class="card">Loading questions…</div><div id="result" class="card hidden"></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/config.js"></script><script src="assets/js/common.js"></script><script src="assets/js/quiz.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14213d">
+
+    <meta name="description" content="Practice quizzes for Grade 9–12 students at LOOMII TECH.">
+
+    <title>Practice Quiz | LOOMII TECH</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./favicon.ico">
+
+</head>
+
+<body>
+
+    <header class="top">
+
+        <a class="brand" href="./student.html">
+            ← Dashboard
+        </a>
+
+        <button
+            class="btn ghost small"
+            type="button"
+            onclick="logout()"
+        >
+            Log out
+        </button>
+
+    </header>
+
+    <main class="wrap narrow">
+
+        <div class="heading">
+
+            <div>
+
+                <span class="eyebrow" id="quizMeta">
+                    PRACTICE
+                </span>
+
+                <h1 id="quizTitle">
+                    Loading quiz…
+                </h1>
+
+            </div>
+
+            <div class="timer" id="timer">
+                --:--
+            </div>
+
+        </div>
+
+        <div id="quizArea" class="card">
+            Loading questions…
+        </div>
+
+        <div id="result" class="card hidden"></div>
+
+    </main>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Application scripts -->
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/common.js"></script>
+    <script src="./assets/js/quiz.js"></script>
+
+</body>
+
+</html>

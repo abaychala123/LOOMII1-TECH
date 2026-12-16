@@ -30,7 +30,6 @@
             --border: #e5eaf2;
             --green: #16a36a;
             --red: #dc3545;
-            --orange: #e99a22;
             --white: #ffffff;
         }
 
@@ -112,7 +111,7 @@
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
             margin-bottom: 25px;
         }
@@ -198,8 +197,7 @@
             font-size: 14px;
         }
 
-        .student-item,
-        .payment-item {
+        .student-item {
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 18px;
@@ -208,14 +206,12 @@
             overflow-wrap: anywhere;
         }
 
-        .student-item:hover,
-        .payment-item:hover {
+        .student-item:hover {
             border-color: #b9c9ff;
             box-shadow: 0 4px 12px rgba(49,94,251,.06);
         }
 
-        .student-item p,
-        .payment-item p {
+        .student-item p {
             margin: 9px 0;
             line-height: 1.5;
         }
@@ -226,7 +222,7 @@
         }
 
         .status.pending {
-            color: var(--orange);
+            color: #e99a22;
         }
 
         .status.approved {
@@ -252,11 +248,6 @@
             transform: translateY(-1px);
         }
 
-        .approve-btn {
-            background: var(--green);
-            color: white;
-        }
-
         .reject-btn {
             background: var(--red);
             color: white;
@@ -271,11 +262,6 @@
             background: var(--primary-dark);
         }
 
-        .secondary-btn {
-            background: #eaf0ff;
-            color: var(--primary);
-        }
-
         .restore-btn {
             background: #e2f7ed;
             color: #087b4a;
@@ -285,42 +271,6 @@
             opacity: .5;
             cursor: not-allowed;
             transform: none;
-        }
-
-        .receipt-image {
-            display: block;
-            width: 100%;
-            max-width: 300px;
-            max-height: 350px;
-            object-fit: contain;
-            margin: 12px 0;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            cursor: zoom-in;
-        }
-
-        .payment-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .account-details {
-            background: #f8faff;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-            line-height: 1.9;
-            overflow-wrap: anywhere;
-        }
-
-        .upload-area {
-            border: 1px dashed #aabbe9;
-            background: #f8faff;
-            padding: 20px;
-            border-radius: 12px;
-            margin: 15px 0;
         }
 
         #grade,
@@ -333,6 +283,14 @@
             border: 1px solid var(--border);
             border-radius: 9px;
             background: white;
+        }
+
+        .upload-area {
+            border: 1px dashed #aabbe9;
+            background: #f8faff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
         }
 
         #uploadStatus {
@@ -469,11 +427,10 @@
 <main class="container">
 
     <!-- WELCOME -->
-
     <section class="welcome">
         <div>
             <h1>Admin Dashboard</h1>
-            <p>Manage your students, payments and examination questions.</p>
+            <p>Manage students and examination questions.</p>
         </div>
 
         <div>
@@ -482,7 +439,6 @@
     </section>
 
     <!-- STATISTICS -->
-
     <section class="stats-grid" id="stats">
 
         <div class="stat-card">
@@ -492,15 +448,6 @@
             </div>
             <p>Total Students</p>
             <h3 id="totalStudents">0</h3>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-top">
-                <span>💳</span>
-                <span class="stat-icon">⏳</span>
-            </div>
-            <p>Pending Payments</p>
-            <h3 id="pendingPayments">0</h3>
         </div>
 
         <div class="stat-card">
@@ -526,7 +473,6 @@
     <div class="admin-grid">
 
         <!-- STUDENT MANAGEMENT -->
-
         <section class="admin-card">
 
             <h2>👨‍🎓 Student Management</h2>
@@ -558,7 +504,6 @@
             </div>
 
             <!-- HIDDEN STUDENTS -->
-
             <section id="hiddenStudentsSection">
 
                 <div class="hidden-header">
@@ -579,30 +524,7 @@
 
         </section>
 
-        <!-- PAYMENT VERIFICATION -->
-
-        <section class="admin-card">
-
-            <h2>💳 Payment Verification</h2>
-
-            <div class="account-details">
-                <strong>CBE Account:</strong> 1000640894214<br>
-                <strong>Phone:</strong> 0949324128<br>
-                <strong>Registration Fee:</strong> 200 ETB
-            </div>
-
-            <p class="section-description">
-                Review student receipts and approve or reject payments.
-            </p>
-
-            <div id="payments" aria-live="polite">
-                Loading payments...
-            </div>
-
-        </section>
-
         <!-- QUESTION UPLOAD -->
-
         <section class="admin-card">
 
             <h2>📚 Upload Questions</h2>
@@ -657,7 +579,6 @@
         </section>
 
         <!-- QUESTION STATISTICS -->
-
         <section class="admin-card">
 
             <h2>📊 Question Bank</h2>
@@ -677,25 +598,21 @@
 </main>
 
 <footer class="admin-footer">
-    © 2026 LOOMII TECH · LOOMII TECH
+    © 2026 LOOMII TECH
     <br>
     Admin Management System
 </footer>
 
-<!-- SUPABASE LIBRARY -->
-
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- PROJECT JAVASCRIPT FILES -->
-
+<!-- PROJECT JAVASCRIPT -->
 <script src="./assets/js/config.js"></script>
 <script src="./assets/js/common.js"></script>
 <script src="./assets/js/auth.js"></script>
 <script src="./assets/js/admin.js"></script>
-<script src="./assets/js/payment.js"></script>
 
 <!-- DASHBOARD DATE -->
-
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const dateElement = document.getElementById("adminDate");
@@ -715,11 +632,9 @@
 </script>
 
 <!-- PWA SERVICE WORKER -->
-
 <script>
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-
             navigator.serviceWorker.register("./sw.js")
                 .then(function (registration) {
                     console.log(
@@ -733,7 +648,6 @@
                         error
                     );
                 });
-
         });
     }
 </script>
